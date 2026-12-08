@@ -42,7 +42,7 @@ is applied with the rate imposed there (rule (b) of `consistent_block_psi`).
 On merge4 the probability of every remote state in its own block agrees with the one at the boundary of
 its source block within 3 % (tested; `notes/diag_network.py`).
 
-## Results vs DES (5 x 1e6, warm-up 1e5, seed 1010)
+## Results vs DES (5 x 1e6, warm-up 1e5, master seed 1010)
 Suite 08 (hand-made + BL System 2): |e(P)| <= 0.19 %, max e(nbar)/N <= 0.71 %, 3-8 sweeps.
 
 BL System 2: 11 machines with one up and one down state and different processing rates; M3 and M4

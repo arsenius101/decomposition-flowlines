@@ -237,7 +237,8 @@ can be recorded with `validation/capture_decomp_blocks.py`.
 - Every formula cites its equation in the paper (e.g. "CG eq. 24", "TG eq. 47");
   steps that are not in the papers are marked as *inference*.
 - Errors: e(P) = (P_X - P_sim) / P_sim * 100; e(nbar_k) = (nbar_X,k - nbar_sim,k) / N_k * 100.
-  DES protocol: 5 replicates, 1e6 time units, warm-up 1e5, seed 1010.
+  DES protocol: 5 replicates of 1e6 time units, warm-up 1e5; one seed per replicate, drawn from the
+  master seed 1010.
 
 ## License
 

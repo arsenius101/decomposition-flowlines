@@ -13,7 +13,8 @@ Full generated tables: [`results/RESULTS.md`](results/RESULTS.md) (one CSV per s
   bug fixes, marked BUGFIX in the code (STATE_TIME of the triggering machine, AVG_LEVEL of the triggering
   buffer, stop criterion of the propagation sweep, completed on 2026-12-06 as 3b, see section 8-9).
   Dynamics checked identical to the original (Levantesi 1: same 118633 events, same P = 0.858961).
-- 5 replicates x 1e6 time units, warm-up 1e5 (written as duration/10), seed 1010; CI = 95 %
+- 5 replicates x 1e6 time units, warm-up 1e5 (written as duration/10); one seed per replicate,
+  drawn from the master seed 1010; CI = 95 %
   Student-t half-width over the replicates.
 - Reference columns: CG = Colledani & Gershwin (analytical values printed in the paper); LMT = the
   Levantesi-Matta-Tolio method as reported in CG Tables 2-3; "sim (paper)" = the simulation reported in CG.
@@ -36,7 +37,7 @@ python -m pytest -v --junitxml=validation/results/pytest_junit.xml > validation/
 ```
 
 Suites 04 and 05 were simulated during the research phase (`notes/run_des_reference.py`,
-`notes/three_machine.py`) with the same LineSpec, protocol and seed; `run_des.py 04_serial_cg`
+`notes/three_machine.py`) with the same LineSpec, protocol and master seed; `run_des.py 04_serial_cg`
 re-runs them from the workbooks (about 15 more minutes).
 
 ## Suites
