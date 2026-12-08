@@ -55,8 +55,9 @@ Measured against the DES (`cross_sources=False` keeps BL as written):
 
 ## Results vs DES (5 x 1e6, warm-up 1e5, seed 1010)
 Suite 08 (hand-made + BL System 2): |e(P)| <= 0.19 %, max e(nbar)/N <= 0.71 %, 3-8 sweeps.
-BL's own analytical method on System 2 had level errors up to 38 % per buffer (BL Table 4.16;
-not the same DES).
+BL's own analytical method on System 2 had relative level errors up to 94 % (buffer B10,11), and up
+to 23 % of the capacity (buffer B23), which is the metric used here (BL Tables 4.14 and 4.16; not the
+same DES).
 Suite 09 (12 random trees, 5-9 machines, seeded, 2- and 3-state machines): |e(P)| <= 0.31 %,
 max e(nbar)/N <= 0.46 %, 4-8 sweeps, spread/P <= 3.7e-3. Exclusive causes: up to +2.36 % (tree01).
 
@@ -77,8 +78,7 @@ the fractions of the separators; `spec.material_kpis` gives per-material flows, 
 recovery from the machine throughputs of either engine. Input: `MATERIALS` sheet (materials,
 target flags, feeds) and a `Separation` block in the sheet of each separator. Checks: BL Sec. 4.5.2 fractions and
 concentrations; BL System 2 grades equal Table 4.17 (4 digits), recoveries within 6e-4 (cause not
-identified: the System 2 matrices are not legible in the extracted thesis text, ours come from its
-workbook). Suite 10: per-material output flows of model and DES differ as P does (<= 0.38 %),
+identified: the matrices used here are those printed in the thesis, p. 135). Suite 10: per-material output flows of model and DES differ as P does (<= 0.38 %),
 purity identical, recovery equal to 4 digits, DES mass-balance closure <= 1.7e-5.
 A dynamic multi-material model (composition varying in time, separation depending on the flow
 rate) would need a DES with material tracking: not in pyDEScont.

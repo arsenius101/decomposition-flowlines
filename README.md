@@ -1,6 +1,6 @@
 # decomposition-flowlines
 
-This is a personal project to improve my skills with Python and LLMs (mostly Claude), taking on a academic subject matter I know fairly well.
+This is a personal project to improve my skills with Python and LLMs (mostly Claude), taking on an academic subject matter I know fairly well.
 
 The purpose is to model analytical performance evaluation of continuous-flow production lines with unreliable
 Markovian machines and finite buffers, validated against a discrete-event simulator (DES).
@@ -23,7 +23,7 @@ submodule `engines/` (pinned commit), where it is documented and validated on it
 | module | status | evidence |
 |---|---|---|
 | `spec.py`, `io_excel.py` | done | `tests/test_spec.py`, `tests/test_io_excel.py` |
-| `des/` (pyDEScont port + 3 bug fixes) | done; dynamics identical to the original | `tests/test_des_adapter.py` |
+| `des/` (pyDEScont port + 3 bug fixes) | done; dynamics identical to the original | `validation/README.md` (Protocol), `tests/test_des_adapter.py` |
 | `pseudo.py`, `decomposition.py` (serial) | done | `validation/` suites 4-6 |
 | static split-merge decomposition (trees) | done, `decompose_network` (with the dominant-cause rule) | `tests/test_network.py`, `validation/` suites 8-9 |
 | static multi-material (purity, grade, recovery) | done, `spec.MaterialSpec`, `material_kpis` | `tests/test_materials.py`, `validation/` suite 10 |
@@ -184,7 +184,7 @@ notes/             research scripts and stored DES runs (not project modules)
 ```bash
 git clone --recurse-submodules https://github.com/arsenius101/decomposition-flowlines.git
 cd decomposition-flowlines
-python -m pip install -r requirements.txt        # Python >= 3.11; installs bbsolver from engines/
+python -m pip install -r requirements.txt        # Python >= 3.12; installs bbsolver from engines/
 python -m pytest                                 # full suite, ~1-2 min (includes short DES runs)
 ```
 

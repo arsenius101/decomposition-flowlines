@@ -16,7 +16,7 @@ Variant C (`decompose_serial(spec)`; the letters A, B, C name the prototypes com
 - Local->remote rate (replaces CG eq. 24/52, inference): entry frequency / exposure,
   both measured on the neighbouring block (level crossing from bbsolver hit0/hitN).
   Non-negative by construction.
-Status vs DES (8 serial CG cases): |e(P)| <= 0.20 %, max e(nbar)/N <= 1.85 %, 4-7 sweeps;
+Status vs DES (8 serial CG cases): |e(P)| <= 0.21 %, max e(nbar)/N <= 1.85 %, 4-7 sweeps;
 flow spread 4e-4 .. 5.3e-3 (reported).
 
 Flow conservation is therefore not exact at convergence. Literature: methods where conservation
@@ -44,7 +44,8 @@ Does NOT reproduce the published digits (P spread between blocks up to 4e-2).
 
 ## 3. "No passage between blocking and starvation" (assumption reported in other papers)
 As an absolute rule (`cg_no_block_starve.py`): CG equations applied literally give NO
-negative rates, but P is 3-12 % above the DES and nbar/N errors reach 17-42 %.
+negative rates, but on the 8 serial cases and the three-machine line P is 0.2-12 % above the DES
+(2 % or more in 8 of 9) and the largest nbar/N error of a case is 6-42 %.
 Allowed only when physically possible (`cg_onset_factor.py`): negatives come back.
 => The CG balance (eq. 24/52) is consistent only with the absolute prohibition, which is
 physically too strong for partial starvation/blocking.
@@ -55,6 +56,8 @@ physically too strong for partial starvation/blocking.
   (`cg_frozen_localonly.py`): no negatives, P spread up to 0.5. Rejected.
 
 ## 5. Diagnostics with DES transition counts (`rows_vs_des.py`)
+The numbers of this section are recorded results: `rows_vs_des.py` does not run from this
+repository, because the module `criterion_eval` that it imports is not included.
 The DES records transitions between joint configurations, giving the true rows of every
 pseudo-machine state. With variant B (entry frequency / exposure in the OWN block) all
 exit rates match the DES within a few %, but entry rates were biased by a feedback loop
@@ -67,14 +70,14 @@ upstream and blocked by a slow downstream, 10-20 % error, attributed to the CG s
 | variant | negatives | max P spread | max state-cell error | sweeps |
 |---|---|---|---|---|
 | measured remote rows | no | 1e-2 | - | ~5 |
-| A: CG rows + boundary rule + entry freq / pi_local | no | 1e-2 | 0.07 | 4-8 |
+| A: CG rows + boundary rule + entry freq / pi_local | no | 1e-2 | 0.07 | 5-12 |
 | same, no boundary rule | no | 1.7e-2 | 0.20 | 5-11 |
 | eq. 12/13 imposed on block (option 1) | no | 1e-2 (3/8 to 1e-5) | - | 260-300; infeasible targets |
-| B: A + onset factor, exposure in own block | no | 1.3e-2 | 0.04 | 30-300 |
+| B: A + onset factor, exposure in own block | no | 1.3e-2 | 0.04 | 29-300 |
 | C: A + onset factor, hazard in neighbour block | no | 5.3e-3 (others <= 1.7e-3) | 0.037 | 4-7 |
 
 ## 7. Erlang lines (CG Table 8), 2026-12-05
-Variant C reproduces the CG P to 4 digits, with flow spread <= 2.1e-4 and 3-4 sweeps; the
+Variant C reproduces the CG P within 1.1e-4, with flow spread <= 2.1e-4 and 3-4 sweeps; the
 second buffer level is closer to the DES than CG's. The paper's own simulation is 0.5-1.2 %
 below the DES in 7/8 cases (CG analytical P inside the DES CI in 8/8).
 

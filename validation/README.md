@@ -31,7 +31,8 @@ python validation/run_des.py 08_split_merge 09_split_merge_random   # ~13 min on
 python validation/run_des.py 10_multimaterial                       # ~3 min on 2 cores
 python validation/run_des.py --import-notes      # suites 04, 05 from the stored runs in notes/
 python validation/run_models.py                  # results/*.csv and results/RESULTS.md (seconds)
-python -m pytest                                 # unit tests: results/pytest_report.txt
+python -m pytest                                 # unit tests
+python -m pytest -v --junitxml=validation/results/pytest_junit.xml > validation/results/pytest_report.txt   # stored logs
 ```
 
 Suites 04 and 05 were simulated during the research phase (`notes/run_des_reference.py`,
@@ -67,7 +68,7 @@ and the numerical verification of bbsolver are in the
 | Sec. 8 line 1 | 1.01286 | 1.01292 ± 0.00089 | 1.014 | | | -0.006 | 0.107 | 1.85 | 2.50 | 4 | 1.1e-3 |
 | Sec. 8 line 2 | 0.98386 | 0.98457 ± 0.00164 | 0.985 | | | -0.073 | 0.043 | 0.95 | 0.85 | 4 | 1.5e-3 |
 
-- |e(P)| <= 0.20 %, e(nbar) <= 1.85 %, 4-7 sweeps. P is inside the DES CI in 7/8 cases
+- |e(P)| <= 0.21 %, e(nbar) <= 1.85 %, 4-7 sweeps. P is inside the DES CI in 7/8 cases
   (Levantesi 2 just outside: 0.00121 vs CI 0.00116); P of CG in 4/8 (outside: Levantesi 3, 4, 5, Sec. 8 line 1).
 - Acceptance: accuracy vs the DES and few sweeps. The CG columns are a
   reference, not a criterion; the flow spread between blocks (CG eq. 25) is reported only.
@@ -94,7 +95,7 @@ and the numerical verification of bbsolver are in the
 | 7 | 0.81391 | 0.8138 | 0.806 | 0.81394 ± 0.00186 | -0.005 | -0.017 | 0.10 | 1.53 | 3 | 1.2e-4 |
 | 8 | 0.86841 | 0.8683 | 0.8639 | 0.86788 ± 0.00051 | 0.061 | 0.048 | 0.67 | 1.21 | 4 | 2.1e-4 |
 
-- The decomposition reproduces the CG P to 4 digits and nbar of the first buffer to 3 decimals; the
+- The decomposition reproduces the CG P within 1.1e-4 and nbar of the first buffer to 3 decimals; the
   second buffer level is closer to the DES than CG's (e(nbar) 0.08-0.67 % vs 0.57-1.53 %).
   Flow spread <= 2.1e-4, 3-4 sweeps. P inside the DES CI in 7/8 (case 8 just
   outside: 0.00053 vs CI 0.00051).
@@ -136,8 +137,8 @@ Method and inference: [`../docs/split-merge-decomposition.md`](../docs/split-mer
 
 - Serial regression: on suites 4-6 `decompose_network` is bit-identical to `decompose_serial`.
 - BL System 2 (11 machines): e(P) +0.19 % (BL's analytical method: about 0.2 % on the block
-  throughputs, level errors up to 38 % per buffer, BL Tables 4.15-4.16, other simulator);
-  here max e(nbar)/N = 0.71 %.
+  throughputs; on the buffer levels relative errors up to 94 %, buffer B10,11, and up to 23 % of the
+  capacity, buffer B23; BL Tables 4.14-4.16, other simulator); here max e(nbar)/N = 0.71 %.
 - DES bugfix (3b), found on tree01: the flowrate propagation stopped when the latest pass changed
   nothing, even if the previous pass had; in a tree with buffer indices not in topological order
   this left a machine faster than the inflow of its empty buffer and the DES looped on zero-time
@@ -152,12 +153,12 @@ KPIs at the output machines (`spec.material_kpis`, definitions in the main READM
 - BL Sec. 4.5.2: fractions 0.43 / 0.57 and concentrations 44.19 % / 1.75 % of the text reproduced.
 - BL System 2: grades of M6, M7, M8, M11 equal BL Table 4.17 (0.0864, 0.7620, 0.2722, 0.4681;
   ours 0.2723 for M8, 4th digit); target recoveries 0.0837, 0.2997, 0.0440, 0.5726 vs 0.0840,
-  0.2991, 0.0443, 0.5726 (difference up to 6e-4, not explained: the separation matrices are not
-  legible in the extracted thesis text; ours come from the thesis workbook).
+  0.2991, 0.0443, 0.5726 (difference up to 6e-4, not explained: the separation matrices used here
+  are those printed in the thesis, p. 135).
 - Model vs DES: per-material output flows differ as P (0.15-0.38 %); purity identical; recovery
   equal to 4 digits; DES mass-balance closure <= 1.7e-5 (time averages).
 
-## Open points carried over to split/merge
+## Open points
 
 1. Levantesi 5, residual 10-20 % error on some onset rates (machine starved by a slow
    upstream and blocked by a slow downstream): structural to the CG pseudo-machine. It gives

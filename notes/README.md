@@ -9,6 +9,11 @@ is in `validation/`.
 Run from the repository root, e.g. `python notes/cg_balance_check.py`. Scripts that run the
 DES use a process pool (spawn), so they must be run as files, not from stdin.
 
+Four scripts do not run as stored, because they import modules that are not in the repository:
+`rows_vs_des.py` and `flow_split.py` (`criterion_eval`), `proto_diag_flow.py` and
+`proto_eq14.py` (`measured`, the earlier name of `proto_measured.py`; `proto_eq14.py` also reads
+a file under `/tmp`). They are kept as a record of the research.
+
 ## DES runs (data)
 | script | output | content |
 |---|---|---|
@@ -22,7 +27,7 @@ DES use a process pool (spawn), so they must be run as files, not from stdin.
 |---|---|---|
 | `cg_balance_check.py` | Is eq. 24/52 negative with the exact DES probabilities? | yes, 1-3 states in all 8 cases |
 | `cg_literal_zeroed.py` | CG literal, negative rates set to 0 (diagnostic only) | does not reproduce the CG digits |
-| `cg_no_block_starve.py` | absolute "no blocking <-> starvation" | no negatives, P +3..12 % vs DES |
+| `cg_no_block_starve.py` | absolute "no blocking <-> starvation" | no negatives, P +0.2..12 % vs DES |
 | `cg_onset_factor.py` | same, only when physically possible | negatives come back |
 | `cg_frozen_onset.py`, `cg_frozen_localonly.py` | other hypotheses on the original solver | rejected |
 | `proto_*.py` | first prototypes (sweep, measured rows, eq. 14, enforce, boundary rule) | superseded |

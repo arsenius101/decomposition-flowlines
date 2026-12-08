@@ -70,9 +70,8 @@ def test_tesi_fractions_agree_with_the_thesis_workbook():
 
 def test_tesi_grade_and_recovery_vs_table_4_17():
     """Grade at the output stations M6, M7, M8, M11 equals BL Table 4.17 (4 digits).
-    Recovery differs by up to 6e-4: the matrices of System 2 are not legible in the
-    extracted text of the thesis, ours come from the 'Flow' sheet of its workbook; the
-    grades, which use the same matrices, agree. Recorded, not explained."""
+    Recovery differs by up to 6e-4, although the matrices used are those printed in the
+    thesis (p. 135) and the grades agree. Recorded, not explained."""
     spec = CASES["tesi_system2_mm"]
     k = decompose_network(spec).kpis
     assert k.outputs == ("M6", "M7", "M8", "M11")
