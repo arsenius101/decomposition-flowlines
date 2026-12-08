@@ -18,6 +18,15 @@ bbsolver is not part of this repository: it comes from
 [twomachine-markov-engines](https://github.com/arsenius101/twomachine-markov-engines), included as the git
 submodule `engines/` (pinned commit), where it is documented and validated on its own.
 
+## References
+
+- TG: Tan, B., Gershwin, S. B. (2007), MIT Operations Research Center working paper
+  OR 381-07 (two-machine Markovian continuous-flow block).
+- CG: Colledani, M., Gershwin, S. B., decomposition of continuous-flow multi-stage lines
+  with general Markovian machines, Annals of Operations Research (preprint 2011, used for
+  the equation and table numbers).
+- BL: Bolognesi, Laudi (2012), MSc thesis, chapter 4 (split/merge lines, multi-material systems).
+
 ## Status
 
 | module | status | evidence |
@@ -229,15 +238,6 @@ can be recorded with `validation/capture_decomp_blocks.py`.
   steps that are not in the papers are marked as *inference*.
 - Errors: e(P) = (P_X - P_sim) / P_sim * 100; e(nbar_k) = (nbar_X,k - nbar_sim,k) / N_k * 100.
   DES protocol: 5 replicates, 1e6 time units, warm-up 1e5, seed 1010.
-
-## References
-
-- TG: Tan, B., Gershwin, S. B. (2007), MIT Operations Research Center working paper
-  OR 381-07 (two-machine Markovian continuous-flow block).
-- CG: Colledani, M., Gershwin, S. B., decomposition of continuous-flow multi-stage lines
-  with general Markovian machines, Annals of Operations Research (preprint 2011, used for
-  the equation and table numbers).
-- BL: Bolognesi, Laudi (2012), MSc thesis, chapter 4 (split/merge lines, multi-material systems).
 
 ## License
 
