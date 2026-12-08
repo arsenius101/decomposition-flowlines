@@ -42,6 +42,8 @@ probabilities measured by the DES. The adopted update (called variant C in the d
 prototypes A, B, C compared there) replaces it with a measured hazard (entry frequency / exposure in the
 neighbouring block). Details:
 [`docs/finding-cg-eq24-negative-rates.md`](docs/finding-cg-eq24-negative-rates.md).
+The whole algorithm, step by step against CG:
+[`docs/decomposition-algorithm-variant-c.md`](docs/decomposition-algorithm-variant-c.md).
 
 Split/merge: `decompose_network` extends the same update to tree networks with split and merge machines
 (remote states from upstream, downstream and sibling blocks, Bolognesi-Laudi 2012). One inference
