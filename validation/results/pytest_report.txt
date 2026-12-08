@@ -162,8 +162,8 @@ tests/test_network.py::test_accuracy_vs_des[09_split_merge_random-tree09] PASSED
 tests/test_network.py::test_accuracy_vs_des[09_split_merge_random-tree10] PASSED [ 74%]
 tests/test_network.py::test_accuracy_vs_des[09_split_merge_random-tree11] PASSED [ 74%]
 tests/test_network.py::test_cross_sources_coherence_merge4 PASSED        [ 75%]
-tests/test_network.py::test_exclusive_causes_error_vs_des[merge4-0.5] PASSED [ 75%]
-tests/test_network.py::test_exclusive_causes_error_vs_des[tesi_system2-5.0] PASSED [ 76%]
+tests/test_network.py::test_cross_sources_error_vs_des[merge4-0.5] PASSED [ 75%]
+tests/test_network.py::test_cross_sources_error_vs_des[tesi_system2-5.0] PASSED [ 76%]
 tests/test_network.py::test_cross_rates_only_towards_more_binding_cause PASSED [ 76%]
 tests/test_pseudo.py::test_section8_sizes PASSED                         [ 77%]
 tests/test_pseudo.py::test_section8_root_causes_match_table15 PASSED     [ 77%]
@@ -215,4 +215,4 @@ tests/test_spec.py::test_disconnected_rejected PASSED                    [ 99%]
 tests/test_spec.py::test_duplicate_names_rejected PASSED                 [100%]
 
 - generated xml file: ./validation/results/pytest_junit.xml -
-================== 206 passed, 1 xfailed in 65.21s (0:01:05) ===================
+================== 206 passed, 1 xfailed in 68.23s (0:01:08) ===================

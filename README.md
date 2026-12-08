@@ -37,7 +37,7 @@ neighbouring block). Details:
 Split/merge: `decompose_network` extends the same update to tree networks with split and merge machines
 (remote states from upstream, downstream and sibling blocks, Bolognesi-Laudi 2012). One inference
 added: a remote state of one source can pass to a more binding remote state of another source
-("dominant cause"); without it the error on System 2 of the Bolognesi-Laudi thesis is +7.1 %, with it +0.19 %.
+("dominant cause"). Error on P for System 2 of the Bolognesi-Laudi thesis: +0.19 %.
 On serial lines `decompose_network` is bit-identical to `decompose_serial`. Details:
 [`docs/split-merge-decomposition.md`](docs/split-merge-decomposition.md).
 
@@ -108,8 +108,7 @@ unless it is listed under "analytical model only".
 
 **Analytical model only (approximations, all inferences measured against the DES)**
 - One two-machine block per buffer, solved exactly by bbsolver (TG); pseudo-machines with local
-  and remote states (CG). A pseudo-machine is in one remote state at a time and does not remember
-  previous causes.
+  and remote states (CG). A pseudo-machine does not remember previous causes.
 - Local -> remote rates: entry frequency / exposure measured on the neighbouring block,
   replacing CG eq. 24 / 52, which is negative even with exact probabilities
   ([finding](docs/finding-cg-eq24-negative-rates.md)).

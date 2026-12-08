@@ -104,24 +104,23 @@ def serial(suite, paper):
 
 
 def split_merge(suite="08_split_merge"):
-    """decompose_network (adopted: dominant-cause transitions) and the exclusive-causes variant vs DES."""
+    """decompose_network vs DES."""
     from decomposition import decompose_network
     specs, ref = load(suite)
     rows = []
     for n, spec in specs.items():
         d = ref.get(n)
         Ns = np.array([B.N for B in spec.buffers])
-        for variant, cross in (("dominant", True), ("exclusive", False)):
-            r = decompose_network(spec, cross_sources=cross, warn=False)
-            row = dict(case=n, variant=variant, machines=len(spec.machines), P=f(r.P))
-            if d:
-                th = np.array(d["flowrate"])
-                row.update(P_DES=f(d["P"]), P_DES_ci=f(d["P_ci"]),
-                           eP_pct=f((r.P - d["P"]) / d["P"] * 100, 3),
-                           eTH_max_pct=f(np.max(np.abs(r.TH - th) / th) * 100, 3),
-                           en_max_pct=f(np.max(np.abs(r.nbar - np.array(d["nbar"])) / Ns) * 100, 2))
-            row.update(sweeps=r.sweeps, spread_over_P=f"{r.flow_spread / r.P:.1e}")
-            rows.append(row)
+        r = decompose_network(spec, warn=False)
+        row = dict(case=n, machines=len(spec.machines), P=f(r.P))
+        if d:
+            th = np.array(d["flowrate"])
+            row.update(P_DES=f(d["P"]), P_DES_ci=f(d["P_ci"]),
+                       eP_pct=f((r.P - d["P"]) / d["P"] * 100, 3),
+                       eTH_max_pct=f(np.max(np.abs(r.TH - th) / th) * 100, 3),
+                       en_max_pct=f(np.max(np.abs(r.nbar - np.array(d["nbar"])) / Ns) * 100, 2))
+        row.update(sweeps=r.sweeps, spread_over_P=f"{r.flow_spread / r.P:.1e}")
+        rows.append(row)
     return rows
 
 

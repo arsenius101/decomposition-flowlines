@@ -107,7 +107,7 @@ def test_accuracy_vs_des(suite, name, results):
 def test_cross_sources_coherence_merge4(results):
     """With cross_source_rates the probability of every remote state in its own block equals
     the boundary probability of the source block (CG eq. 12/13 generalised) within 3 %;
-    with exclusive causes the starvation of the merge by its sibling input is about halved."""
+    without them the starvation of the merge by its sibling input is about halved."""
     def ratios(r):
         out = []
         for side, PMs in (("u", r.Mu), ("d", r.Md)):
@@ -122,20 +122,20 @@ def test_cross_sources_coherence_merge4(results):
                     out += list(own[pm.n_local + n] / src[n])
         return np.array(out)
     adopted = ratios(results["merge4"])
-    exclusive = ratios(decompose_network(case("merge4"), cross_sources=False))
+    without = ratios(decompose_network(case("merge4"), cross_sources=False))
     assert np.all(np.abs(adopted - 1) < 0.03)
-    assert exclusive.min() < 0.5
+    assert without.min() < 0.5
 
 
 @pytest.mark.parametrize("name, min_err", [("merge4", 0.5), ("tesi_system2", 5.0)])
-def test_exclusive_causes_error_vs_des(name, min_err, results):
-    """Error of BL's exclusive remote modes vs the adopted dominant-cause transitions (DES):
+def test_cross_sources_error_vs_des(name, min_err, results):
+    """Error without and with the dominant-cause transitions (DES):
     merge4 e(P) +0.70 % -> +0.05 %, tesi_system2 +7.1 % -> +0.19 % (2026-12-06)."""
     d = DES[name]
-    excl = decompose_network(case(name), cross_sources=False)
-    e_excl = (excl.P - d["P"]) / d["P"] * 100
+    without = decompose_network(case(name), cross_sources=False)
+    e_without = (without.P - d["P"]) / d["P"] * 100
     e_adopt = (results[name].P - d["P"]) / d["P"] * 100
-    assert e_excl > min_err
+    assert e_without > min_err
     assert abs(e_adopt) < 0.3
 
 

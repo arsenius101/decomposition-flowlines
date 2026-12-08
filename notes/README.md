@@ -46,5 +46,5 @@ a file under `/tmp`). They are kept as a record of the research.
 ## Split/merge (2026-12-06)
 | script | content |
 |---|---|
-| `diag_network.py <case>` | probability of every remote state in its own block vs the source block (found the exclusive-causes defect, merge4) |
+| `diag_network.py <case>` | probability of every remote state in its own block vs the source block |
 | `compare_network.py [-v]` | serial regression of `decompose_network` and suite 08 vs the DES |

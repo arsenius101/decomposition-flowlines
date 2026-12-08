@@ -31,35 +31,31 @@ Bolognesi-Laudi 2012 (BL), Sec. 4.4:
   P, levels, block throughputs and sweeps as `decompose_serial` (tested).
 
 ## Inference: dominant cause between sources (`cross_source_rates`)
-BL's remote failure modes are exclusive and entered from the up state only. A pseudo-machine with
-two sources then cannot start the phenomenon of one source while it is in a remote state of the
-other. Diagnosis (merge4, `notes/diag_network.py`): the merge M3 is partially blocked downstream
-44 % of the time; the probability of "starved by the sibling input" in its own block was 0.0156
-against 0.0339 at the empty boundary of the sibling block, because the exposure measured there
-counts the partially blocked time (weighted by `onset_factor`).
+A machine with two or more sources runs at the rate of the most binding cause, and a more binding
+cause can start while the machine is already slowed by another one. This is not in CG or BL.
 
 Adopted: transition (s, j, i) -> (s2, j2, i) with rate
 `lam_SR[i, (s2, j2, i)] * onset_factor(mu_(s,j), mu_i, mu_(s2,j2))`, positive only when the new
 cause is more binding; when s2 ends the machine returns to its local state (while held by s2 the
 buffer that caused s has moved away from its boundary). At a boundary of its own block the rule
 is applied with the rate imposed there (rule (b) of `consistent_block_psi`).
-After the change, own and source probabilities agree within 3 % on every remote state (tested).
-
-Measured against the DES (`cross_sources=False` keeps BL as written):
-
-| case | e(P) exclusive | e(P) dominant | spread/P exclusive | spread/P dominant |
-|---|---|---|---|---|
-| merge4 | +0.70 % | +0.05 % | 1.0e-2 | 1.2e-3 |
-| tesi_system2 (BL System 2) | +7.12 % | +0.19 % | 1.5e-1 | 9.0e-3 |
-| other cases of suite 08 | identical (no concurrent partial causes) | | | |
+On merge4 the probability of every remote state in its own block agrees with the one at the boundary of
+its source block within 3 % (tested; `notes/diag_network.py`).
 
 ## Results vs DES (5 x 1e6, warm-up 1e5, seed 1010)
 Suite 08 (hand-made + BL System 2): |e(P)| <= 0.19 %, max e(nbar)/N <= 0.71 %, 3-8 sweeps.
-BL's own analytical method on System 2 had relative level errors up to 94 % (buffer B10,11), and up
-to 23 % of the capacity (buffer B23), which is the metric used here (BL Tables 4.14 and 4.16; not the
-same DES).
+
+BL System 2: 11 machines with one up and one down state and different processing rates; M3 and M4
+are separators, M10 is a merge. The thesis solved it with its own extension of the Levantesi-Matta-Tolio
+(LMT) multiple-failure-mode decomposition to split/merge and multi-material systems. As reported in the
+thesis (Tables 4.15-4.16): throughput errors about 0.2 %; buffer-level errors larger on some buffers,
+the largest in absolute terms on B23 (2.56 vs 3.92 simulated, capacity 6); total WIP error below 10 %
+(20.64 vs 22.71, -9.1 %).
+This work, same system: e(P) +0.19 %, max level error 0.7 % of capacity, WIP 22.87 vs 22.77 (+0.5 %).
+Each method is compared with its own simulator; the two simulators agree (WIP 22.71 and 22.77).
+
 Suite 09 (12 random trees, 5-9 machines, seeded, 2- and 3-state machines): |e(P)| <= 0.31 %,
-max e(nbar)/N <= 0.46 %, 4-8 sweeps, spread/P <= 3.7e-3. Exclusive causes: up to +2.36 % (tree01).
+max e(nbar)/N <= 0.46 %, 4-8 sweeps, spread/P <= 3.7e-3.
 
 ## DES bugfix (3b)
 Found on tree01: `set_current_flowrate` stopped when the latest pass lowered nothing, even if the

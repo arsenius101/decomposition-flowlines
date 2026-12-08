@@ -31,8 +31,8 @@ Rates of a pseudo-machine are flows of ITS buffer: mu = frac(m, b) * mu_m, with
 frac = perc_up (Mu) or perc_down (Md) (BL eqs. 4.34, 4.36). A neighbour's rates
 are flows of the source buffer b_s; they are converted with
 conv = frac(m, b) / frac(m, b_s) (the real machine m runs at flow / frac(m, b_s)).
-Remote states of different sources are mutually exclusive (one cause at a time,
-as the remote failure modes of BL / Levantesi-Matta-Tolio): inference.
+A remote state of one source can pass to a more binding remote state of another
+source (`cross_source_rates`): inference.
 
 Index conventions (0-based)
 ---------------------------
@@ -134,7 +134,7 @@ class PseudoMachine:
     source_buffers: tuple = ()     # per source: buffer index b_s of the neighbouring block
     conv: tuple = ()               # per source: frac(m, b) / frac(m, b_s)
     neighbours: list = field(default_factory=list, repr=False, compare=False)
-    cross_sources: bool = True     # use `cross_source_rates` (False: exclusive causes, BL as written)
+    cross_sources: bool = True     # use `cross_source_rates` (False only to measure its effect)
 
     @property
     def n_sources(self) -> int:
@@ -331,9 +331,8 @@ def refresh_from_neighbour(pm: PseudoMachine, neighbour: Optional[PseudoMachine]
     They use the current full rate matrix of Q, including its local->remote
     rates, so they must be refreshed whenever Q is updated (Sec. 6.5 Step 2).
     With several sources (split/merge) every source contributes the moves of its
-    own neighbour to its own remote states; while in a remote state of one source
-    the events of the other sources are not represented (exclusive causes,
-    inference). `neighbour` replaces the stored neighbour of a single-source
+    own neighbour to its own remote states. The passage between remote states of
+    different sources is not part of these moves: see `cross_source_rates`. `neighbour` replaces the stored neighbour of a single-source
     pseudo-machine (serial API).
     """
     nbs = list(pm.neighbours)
@@ -409,8 +408,8 @@ def build_network(spec: LineSpec, init_rate: float = LAMBDA_SR_INIT, *, cross_so
     Md[b']), which represents the part of the tree on the other side of the
     source buffer; in a tree (LineSpec is acyclic and has K-1 buffers in the
     DES) this recursion ends at the sources / sinks. Memoised.
-    cross_sources=False keeps the remote states of different sources exclusive
-    (no `cross_source_rates`), to measure that approximation.
+    cross_sources=False omits `cross_source_rates`, to measure the effect of that
+    inference.
     """
     if len(spec.buffers) != len(spec.machines) - 1:
         raise NotImplementedError("decomposition requires a tree network (buffers = machines - 1)")
@@ -852,12 +851,11 @@ def cross_source_rates(pm: PseudoMachine, mu_eff=None) -> np.ndarray:
     """Onset of a remote phenomenon of one source while in a remote state of another.
 
     Split/merge only (a serial pseudo-machine has one source). INFERENCE
-    ("dominant cause"), not in CG / BL, where remote failure modes are entered
-    from the up state only. Motivation (notes/diag_network.py, merge4): a merge
-    machine that is partially blocked downstream most of the time cannot be
-    starved by its sibling input in the exclusive model, while the exposure of
-    the sibling block (`exposure`) does count that time; the starvation state
-    then had half the probability it has in the sibling block.
+    ("dominant cause"), not in CG / BL. Motivation (notes/diag_network.py, merge4):
+    without these transitions a merge machine that is partially blocked downstream
+    most of the time cannot be starved by its sibling input in that time, while the
+    exposure of the sibling block (`exposure`) does count it; the starvation state
+    then has half the probability it has in the sibling block.
 
     From (s, j, i) with rate mu_r (machine slowed by cause s) to (s2, j2, i):
         lam_SR[i, (s2, j2, i)] * onset_factor(mu_r, mu_i, mu_(s2, j2))

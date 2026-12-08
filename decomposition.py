@@ -175,8 +175,8 @@ def decompose_network(spec: LineSpec, *, tol: float = 1e-6, max_sweeps: int = 10
     Step 3: stop as decompose_serial (block throughputs and local->remote rates).
     Pseudo-machines without sources (first / last machines) are not updated and
     their block is not re-solved, as in decompose_serial.
-    cross_sources: see pseudo.cross_source_rates (False = exclusive causes, for
-    measuring that inference against the DES).
+    cross_sources: see pseudo.cross_source_rates (False omits those transitions, to
+    measure that inference against the DES).
     """
     Mu, Md = build_network(spec, cross_sources=cross_sources)
     order = spec.buffer_order

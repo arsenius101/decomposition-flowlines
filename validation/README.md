@@ -127,18 +127,22 @@ literal CG eq. 24 gives a negative rate at the first update, and that the code n
 ## 8-9. Split/merge trees (`decompose_network`, 2026-12-06)
 
 Method and inference: [`../docs/split-merge-decomposition.md`](../docs/split-merge-decomposition.md).
-"dominant" = adopted method; "exclusive" = remote states of different sources mutually exclusive
-(BL as written), kept to measure the inference. Full tables: `results/RESULTS.md`, sections 8-9.
+Full tables: `results/RESULTS.md`, sections 8-9.
 
-| suite | cases | max abs e(P) % | max e(TH_m) % | max e(nbar)/N % | sweeps | max spread/P | exclusive: max abs e(P) % |
-|---|---|---|---|---|---|---|---|
-| 8 | 6 | 0.19 | 0.19 | 0.71 | 3-8 | 9.0e-3 | 7.12 (BL System 2) |
-| 9 | 12 | 0.31 | 0.31 | 0.46 | 4-8 | 3.7e-3 | 2.36 (tree01) |
+| suite | cases | max abs e(P) % | max e(TH_m) % | max e(nbar)/N % | sweeps | max spread/P |
+|---|---|---|---|---|---|---|
+| 8 | 6 | 0.19 | 0.19 | 0.71 | 3-8 | 9.0e-3 |
+| 9 | 12 | 0.31 | 0.31 | 0.46 | 4-8 | 3.7e-3 |
 
 - Serial regression: on suites 4-6 `decompose_network` is bit-identical to `decompose_serial`.
-- BL System 2 (11 machines): e(P) +0.19 % (BL's analytical method: about 0.2 % on the block
-  throughputs; on the buffer levels relative errors up to 94 %, buffer B10,11, and up to 23 % of the
-  capacity, buffer B23; BL Tables 4.14-4.16, other simulator); here max e(nbar)/N = 0.71 %.
+- BL System 2: 11 machines with one up and one down state and different processing rates; M3 and M4
+  are separators, M10 is a merge. The thesis solved it with its own extension of the Levantesi-Matta-Tolio
+  (LMT) multiple-failure-mode decomposition to split/merge and multi-material systems. As reported in the
+  thesis (Tables 4.15-4.16): throughput errors about 0.2 %; buffer-level errors larger on some buffers,
+  the largest in absolute terms on B23 (2.56 vs 3.92 simulated, capacity 6); total WIP error below 10 %
+  (20.64 vs 22.71, -9.1 %).
+  This work, same system: e(P) +0.19 %, max level error 0.7 % of capacity, WIP 22.87 vs 22.77 (+0.5 %).
+  Each method is compared with its own simulator; the two simulators agree (WIP 22.71 and 22.77).
 - DES bugfix (3b), found on tree01: the flowrate propagation stopped when the latest pass changed
   nothing, even if the previous pass had; in a tree with buffer indices not in topological order
   this left a machine faster than the inflow of its empty buffer and the DES looped on zero-time
