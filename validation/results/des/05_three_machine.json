@@ -1,0 +1,18 @@
+{
+ "protocol": "pyDEScont (ported + bug fixes), 5 runs x 1e6, warm-up 1e5, seed 1010, 95% Student-t half-widths",
+ "cases": {
+  "three_machine": {
+   "P": 0.8446612497070902,
+   "P_ci": 0.001641385521238213,
+   "nbar": [
+    0.7884202274587289,
+    1.4378943253190148
+   ],
+   "nbar_ci": [
+    0.015642046681887144,
+    0.04445681704644805
+   ],
+   "source": "notes/three_machine.py (same LineSpec, protocol, seed)"
+  }
+ }
+}

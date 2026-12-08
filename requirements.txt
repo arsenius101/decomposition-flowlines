@@ -1,0 +1,8 @@
+# Python >= 3.11 (required by pandas 3)
+numpy>=2.5
+scipy>=1.18
+pandas>=3.0
+openpyxl>=3.1.5
+pytest>=9.1
+# bbsolver: twomachine-markov-engines, pinned as the git submodule engines/
+./engines

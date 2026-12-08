@@ -1,0 +1,39 @@
+suite,case,file,description,machines,states,capacities
+04_serial_cg,levantesi1,inputs/04_serial_cg/levantesi1.xlsx,Levantesi case 1,5,2 2 2 2 2,15 20 10 15
+04_serial_cg,levantesi2,inputs/04_serial_cg/levantesi2.xlsx,Levantesi case 2,5,2 2 2 2 2,15 20 10 15
+04_serial_cg,levantesi3,inputs/04_serial_cg/levantesi3.xlsx,Levantesi case 3,5,2 2 2 2 2,15 20 10 15
+04_serial_cg,levantesi4,inputs/04_serial_cg/levantesi4.xlsx,Levantesi case 4,5,2 2 2 2 2,15 20 10 15
+04_serial_cg,levantesi5,inputs/04_serial_cg/levantesi5.xlsx,Levantesi case 5,5,2 2 2 2 2,15 20 10 15
+04_serial_cg,levantesi6,inputs/04_serial_cg/levantesi6.xlsx,Levantesi case 6,5,2 2 2 2 2,15 20 10 15
+04_serial_cg,sec8_line1,inputs/04_serial_cg/sec8_line1.xlsx,CG Sec.8 line 1,5,2 2 2 2 2,4 4 4 4
+04_serial_cg,sec8_line2,inputs/04_serial_cg/sec8_line2.xlsx,CG Sec.8 line 2,5,2 2 2 2 2,4 4 4 4
+05_three_machine,three_machine,inputs/05_three_machine/three_machine.xlsx,3M diagnostic,3,2 2 2,5 6
+06_erlang_cg_table8,erlang1,inputs/06_erlang_cg_table8/erlang1.xlsx,Erlang Case 1,3,4 4 6,2 2
+06_erlang_cg_table8,erlang2,inputs/06_erlang_cg_table8/erlang2.xlsx,Erlang Case 2,3,4 4 6,10 10
+06_erlang_cg_table8,erlang3,inputs/06_erlang_cg_table8/erlang3.xlsx,Erlang Case 3,3,4 4 6,2 2
+06_erlang_cg_table8,erlang4,inputs/06_erlang_cg_table8/erlang4.xlsx,Erlang Case 4,3,4 4 6,10 10
+06_erlang_cg_table8,erlang5,inputs/06_erlang_cg_table8/erlang5.xlsx,Erlang Case 5,3,4 4 6,2 2
+06_erlang_cg_table8,erlang6,inputs/06_erlang_cg_table8/erlang6.xlsx,Erlang Case 6,3,4 4 6,10 10
+06_erlang_cg_table8,erlang7,inputs/06_erlang_cg_table8/erlang7.xlsx,Erlang Case 7,3,4 4 6,2 2
+06_erlang_cg_table8,erlang8,inputs/06_erlang_cg_table8/erlang8.xlsx,Erlang Case 8,3,4 4 6,10 10
+08_split_merge,split3,inputs/08_split_merge/split3.xlsx,split3,3,2 2 2,5 8
+08_split_merge,merge3,inputs/08_split_merge/merge3.xlsx,merge3,3,2 2 2,6 4
+08_split_merge,split4,inputs/08_split_merge/split4.xlsx,split4,4,2 2 2 2,5 6 6
+08_split_merge,merge4,inputs/08_split_merge/merge4.xlsx,merge4,4,2 2 2 2,5 5 6
+08_split_merge,split3_ms,inputs/08_split_merge/split3_ms.xlsx,split3 multistate,3,3 2 2,5 8
+08_split_merge,tesi_system2,inputs/08_split_merge/tesi_system2.xlsx,split_merge_tesi,11,2 2 2 2 2 2 2 2 2 2 2,5 6 6 5 4 5 5 5 4 5
+09_split_merge_random,tree00,inputs/09_split_merge_random/tree00.xlsx,random tree 0 (8 machines),8,2 2 2 3 3 2 2 2,4 8 9 6 4 7 8
+09_split_merge_random,tree01,inputs/09_split_merge_random/tree01.xlsx,random tree 1 (9 machines),9,2 3 3 2 2 2 2 2 2,4 9 5 7 4 5 8 6
+09_split_merge_random,tree02,inputs/09_split_merge_random/tree02.xlsx,random tree 2 (6 machines),6,2 3 2 3 3 2,9 9 8 10 3
+09_split_merge_random,tree03,inputs/09_split_merge_random/tree03.xlsx,random tree 3 (5 machines),5,3 3 2 2 2,9 2 3 2
+09_split_merge_random,tree04,inputs/09_split_merge_random/tree04.xlsx,random tree 4 (7 machines),7,2 2 2 2 2 3 3,9 5 4 6 10 2
+09_split_merge_random,tree05,inputs/09_split_merge_random/tree05.xlsx,random tree 5 (8 machines),8,2 2 2 2 2 3 2 2,4 7 8 5 3 8 4
+09_split_merge_random,tree06,inputs/09_split_merge_random/tree06.xlsx,random tree 6 (5 machines),5,2 2 2 2 2,2 9 4 4
+09_split_merge_random,tree07,inputs/09_split_merge_random/tree07.xlsx,random tree 7 (8 machines),8,3 2 2 2 2 3 3 3,2 6 6 8 8 10 8
+09_split_merge_random,tree08,inputs/09_split_merge_random/tree08.xlsx,random tree 8 (9 machines),9,2 3 2 2 3 2 2 3 2,7 7 9 5 6 4 6 8
+09_split_merge_random,tree09,inputs/09_split_merge_random/tree09.xlsx,random tree 9 (8 machines),8,2 2 2 2 2 3 2 3,9 10 6 9 8 3 6
+09_split_merge_random,tree10,inputs/09_split_merge_random/tree10.xlsx,random tree 10 (9 machines),9,3 3 2 2 3 2 2 2 2,10 3 3 8 9 9 8 6
+09_split_merge_random,tree11,inputs/09_split_merge_random/tree11.xlsx,random tree 11 (5 machines),5,2 2 3 2 3,10 9 7 6
+10_multimaterial,bl_example,inputs/10_multimaterial/bl_example.xlsx,BL Sec. 4.5.2 example,4,2 2 2 2,5 4 4
+10_multimaterial,tesi_system2_mm,inputs/10_multimaterial/tesi_system2_mm.xlsx,split_merge_tesi,11,2 2 2 2 2 2 2 2 2 2 2,5 6 6 5 4 5 5 5 4 5
+10_multimaterial,merge_eddy,inputs/10_multimaterial/merge_eddy.xlsx,merge + eddy-current separator + plain splitter,9,2 2 2 2 2 2 2 2 2,6 5 8 6 5 6 4 4

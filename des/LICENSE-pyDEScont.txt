@@ -1,0 +1,8 @@
+The files under des/lib/ are derived from pyDEScont
+(https://github.com/arsenius101/pyDEScont), distributed under the
+BSD 3-Clause License:
+
+Copyright (c) 2020, Matteo Bolognesi
+All rights reserved.
+
+(See the LICENSE file of the original repository for the full text.)

@@ -1,0 +1,2 @@
+case,input,P,nbar,sweeps,flow_spread,P_DES,P_DES_ci,nbar_DES,eP_pct,en_max_pct
+three_machine,inputs/05_three_machine/three_machine.xlsx,0.84372,0.813 1.516,4,2.4e-04,0.84466,0.00164,0.788 1.438,-0.111,1.306

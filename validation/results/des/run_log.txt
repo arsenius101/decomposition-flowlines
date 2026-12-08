@@ -1,0 +1,8 @@
+06_erlang_cg_table8/erlang1: P=0.73012 (24s)
+06_erlang_cg_table8/erlang2: P=0.76945 (23s)
+06_erlang_cg_table8/erlang3: P=0.63123 (23s)
+06_erlang_cg_table8/erlang4: P=0.66516 (23s)
+06_erlang_cg_table8/erlang5: P=0.84037 (27s)
+06_erlang_cg_table8/erlang6: P=0.89009 (27s)
+06_erlang_cg_table8/erlang7: P=0.81394 (28s)
+06_erlang_cg_table8/erlang8: P=0.86788 (30s)
