@@ -130,10 +130,10 @@ buffer (flow into it), with total flow F and composition c, T = target materials
 
 | KPI | definition | source |
 |---|---|---|
-| `flow_mat[n]` | F c_n, per-material throughput | BL eq. 4.14 |
+| `flow_mat[n]` | F c_n, per-material throughput | per-material term of BL eq. 4.14 |
 | `purity[n]` | c_n, mass fraction of material n in the stream | BL "average concentration" |
 | `grade` | sum over T of c_n, purity of the target set | BL "grade" |
-| `eff_flow` | F x grade, target throughput | BL "effective throughput" |
+| `eff_flow` | F x grade, target throughput | BL "effective throughput", eq. 4.14 |
 | `recovery[n]` | F c_n / feed_n, share of the fed material n that reaches the stream | BL "recovery", per material |
 | `target_recovery` | sum over T of F c_n / sum over T of feed_n | BL "recovery" |
 | `closure[n]` | sum over outputs of flow_mat[n] / feed_n - 1, mass balance check | BL eq. 4.15 |
