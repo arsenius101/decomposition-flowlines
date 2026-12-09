@@ -48,6 +48,7 @@ class DecompositionResult:
     Md: list = field(repr=False, default=None)
     blocks: list = field(repr=False, default=None)
     history: np.ndarray = field(repr=False, default=None)
+    rounded_to_zero: int = 0    # negative round-off values of E or W set to 0 (pseudo._nonneg)
 
 
 def decompose_serial(spec: LineSpec, *, tol: float = 1e-6,
@@ -77,14 +78,15 @@ def decompose_serial(spec: LineSpec, *, tol: float = 1e-6,
         return np.concatenate([p.local_to_remote for p in Mu + Md] + [np.zeros(0)])
 
     hist = []
+    n_round = 0
     converged = False
     prev_rates = rates()
     for sweep in range(1, max_sweeps + 1):
         for b in range(1, B):                                     # Step 2A
-            update_hazard(Mu[b], Mu[b - 1], Md[b - 1], blocks[b - 1])
+            n_round += update_hazard(Mu[b], Mu[b - 1], Md[b - 1], blocks[b - 1])['rounded_to_zero']
             blocks[b] = solve_consistent_block(Mu[b], Md[b], N[b], big, warn=warn)
         for b in range(B - 2, -1, -1):                            # Step 2B
-            update_hazard(Md[b], Md[b + 1], Mu[b + 1], blocks[b + 1])
+            n_round += update_hazard(Md[b], Md[b + 1], Mu[b + 1], blocks[b + 1])['rounded_to_zero']
             blocks[b] = solve_consistent_block(Mu[b], Md[b], N[b], big, warn=warn)
         P = np.array([blk.sol.PR for blk in blocks])
         hist.append(P)
@@ -100,7 +102,7 @@ def decompose_serial(spec: LineSpec, *, tol: float = 1e-6,
         P=float(P.mean()), P_blocks=P, flow_spread=spread,
         nbar=np.array([blk.sol.nbar for blk in blocks]), sweeps=sweep,
         converged=converged,
-        Mu=Mu, Md=Md, blocks=blocks, history=np.array(hist))
+        Mu=Mu, Md=Md, blocks=blocks, history=np.array(hist), rounded_to_zero=n_round)
     if warn and not converged:
         warnings.warn(f"{spec.name or 'line'}: no fixed point after {sweep} sweeps",
                       DecompositionWarning, stacklevel=2)
@@ -123,6 +125,7 @@ class NetworkResult:
     Md: list = field(repr=False, default=None)
     blocks: list = field(repr=False, default=None)
     history: np.ndarray = field(repr=False, default=None)
+    rounded_to_zero: int = 0    # negative round-off values of E or W set to 0 (pseudo._nonneg)
     kpis: object = field(repr=False, default=None)   # spec.MaterialKPIs (lines with materials)
 
     @property
@@ -188,9 +191,11 @@ def decompose_network(spec: LineSpec, *, tol: float = 1e-6, max_sweeps: int = 10
         # the pseudo-machine of the same real machine in the source block
         return Md[bs] if kind == "starve" else Mu[bs]
 
+    n_round = [0]
+
     def update(pm, b):
         for s, (kind, bs) in enumerate(zip(pm.kinds, pm.source_buffers)):
-            update_hazard(pm, pm.neighbours[s], opposite(kind, bs), blocks[bs], source=s)
+            n_round[0] += update_hazard(pm, pm.neighbours[s], opposite(kind, bs), blocks[bs], source=s)['rounded_to_zero']
         blocks[b] = solve_consistent_block(Mu[b], Md[b], N[b], big, warn=warn)
 
     def rates():
@@ -218,7 +223,7 @@ def decompose_network(spec: LineSpec, *, tol: float = 1e-6, max_sweeps: int = 10
     kpis = material_kpis(spec, c * P) if spec.materials is not None else None
     res = NetworkResult(P=P, TH=c * P, P_system_blocks=est, P_blocks=P_blocks, kpis=kpis, nbar=np.array([blk.sol.nbar for blk in blocks]),
                         sweeps=sweep, converged=converged, Mu=Mu, Md=Md, blocks=blocks,
-                        history=np.array(hist))
+                        history=np.array(hist), rounded_to_zero=n_round[0])
     if warn and not converged:
         warnings.warn(f"{spec.name or 'network'}: no fixed point after {sweep} sweeps",
                       DecompositionWarning, stacklevel=2)

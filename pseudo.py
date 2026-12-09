@@ -55,6 +55,7 @@ then by local state i.
 """
 from __future__ import annotations
 
+import bisect
 import warnings
 from dataclasses import dataclass, field
 from typing import Optional, Sequence
@@ -243,9 +244,41 @@ class PseudoMachine:
 # =============================================================================
 # State space (CG Sec. 4)
 # =============================================================================
+SPEED_RTOL = 1e-9      # speeds closer than this (relative) are the same speed
+
+
+class SpeedTable:
+    """Canonical values of the processing rates of one network.
+
+    Inference. The rates of a pseudo-machine are products of a machine rate, a split/merge
+    fraction and a flow conversion (BL eqs. 4.34, 4.36), so the same physical speed reached by
+    two paths can differ by round-off (1e-16). The state space depends on strict comparisons
+    of speeds (CG eq. 7, 11), so an equal pair would become a fictitious remote state. Speeds
+    within `SPEED_RTOL` (relative) of one another are made bit-identical. Local to one network
+    build: no state is shared between calls.
+    """
+
+    def __init__(self, rtol: float = SPEED_RTOL):
+        self.rtol = rtol
+        self._vals: list = []                      # sorted canonical values
+
+    def __call__(self, x):
+        out = np.array(x, dtype=float)
+        flat = out.reshape(-1)
+        for n, v in enumerate(flat):
+            i = bisect.bisect_left(self._vals, v)
+            for j in (i - 1, i):
+                if 0 <= j < len(self._vals) and abs(self._vals[j] - v) <= self.rtol * max(abs(v), abs(self._vals[j])):
+                    flat[n] = self._vals[j]
+                    break
+            else:
+                self._vals.insert(i, float(v))
+        return out
+
+
 def _make(side: str, machine: MachineSpec, machine_idx: int, buffer_idx: int,
           neighbour, init_rate: float, *, scale: float = 1.0,
-          sources: Sequence = ()) -> PseudoMachine:
+          sources: Sequence = (), speeds: Optional[SpeedTable] = None) -> PseudoMachine:
     """Build a pseudo-machine for real machine `machine`.
 
     Serial call: `neighbour` = Q (or None), one source of kind "starve" (u) /
@@ -266,6 +299,8 @@ def _make(side: str, machine: MachineSpec, machine_idx: int, buffer_idx: int,
     mu_loc = np.array(machine.mu, dtype=float)
     if scale != 1.0:
         mu_loc = mu_loc * scale                                       # BL eq. 4.34 / 4.36
+    if speeds is not None:
+        mu_loc = speeds(mu_loc)
     lam_loc = np.array(machine.lam, dtype=float)
     np.fill_diagonal(lam_loc, 0.0)                                    # eq. 16 / 45
     remote = []
@@ -273,6 +308,8 @@ def _make(side: str, machine: MachineSpec, machine_idx: int, buffer_idx: int,
         if kind not in ("starve", "block"):
             raise PseudoMachineError(f"unknown source kind {kind!r}")
         muQ = Q.mu if conv == 1.0 else Q.mu * conv
+        if speeds is not None:
+            muQ = speeds(muQ)
         for j in range(Q.size):
             if j < Q.n_local:
                 root = (Q.machine, j)
@@ -316,7 +353,7 @@ def _set_constant_rates(pm: PseudoMachine) -> None:
             psi = pm.lam_SS[r.local, i2] * ratio
             if psi == 0.0:
                 continue
-            n2 = pm.remote_index(r.cause, i2)
+            n2 = pm.remote_index(r.cause, i2, r.source)     # same source only
             if n2 is not None:
                 pm.lam_RR2[n, n2] += psi                                # eq. 18 / 47
             else:
@@ -416,6 +453,7 @@ def build_network(spec: LineSpec, init_rate: float = LAMBDA_SR_INIT, *, cross_so
     B = len(spec.buffers)
     Mu: list = [None] * B
     Md: list = [None] * B
+    speeds = SpeedTable()
 
     def get(side, b, stack=()):
         store = Mu if side == "u" else Md
@@ -429,7 +467,7 @@ def build_network(spec: LineSpec, init_rate: float = LAMBDA_SR_INIT, *, cross_so
             srcs.append((Q, kind, bs, conv))
         m = spec.buffers[b].upstream if side == "u" else spec.buffers[b].downstream
         pm = _make(side, spec.machines[m], m, b, None, init_rate,
-                   scale=frac(spec, m, b), sources=srcs)
+                   scale=frac(spec, m, b), sources=srcs, speeds=speeds)
         if not cross_sources:
             pm.cross_sources = False
             pm.lam_RR3 = None
@@ -980,6 +1018,21 @@ def exposure(pm: PseudoMachine, opposite: PseudoMachine, rec, source: int = 0) -
     return W
 
 
+NEG_TOL = 1e-9     # relative size below which a negative frequency or exposure is round-off
+
+
+def _nonneg(x: np.ndarray, scale: float, what: str, pm: "PseudoMachine") -> tuple:
+    """Entry frequencies and exposures are sums of non-negative terms; a negative value can
+    only come from round-off of the block solution (a vanishing boundary probability, found
+    with buffers N >> 1). Values in (-NEG_TOL * scale, 0) are taken as zero and counted;
+    anything more negative is an error, never clipped. Returns (values, number rounded)."""
+    neg = x < 0
+    if np.any(x < -NEG_TOL * scale):
+        raise PseudoMachineError(f"{pm.side}-pseudo-machine of block {pm.buffer}: negative {what} "
+                                 f"{x.min():.3e} (tolerance {NEG_TOL * scale:.1e})")
+    return np.where(neg, 0.0, x), int(neg.sum())
+
+
 def update_hazard(pm: PseudoMachine, neighbour: PseudoMachine,
                   opposite: PseudoMachine, rec, source: int = 0) -> dict:
     """Update the unknown rates of pm from the neighbouring block (adopted method).
@@ -1001,10 +1054,16 @@ def update_hazard(pm: PseudoMachine, neighbour: PseudoMachine,
     Split/merge: one call per source; only the remote states of `source` are
     updated, from the block of that source (`neighbour` must be the stored
     neighbour of that source); rows of all sources are refreshed.
-    Returns diagnostics: entry frequencies, exposures, rates.
+    Returns diagnostics: entry frequencies, exposures, rates, and `rounded_to_zero` (number of
+    negative round-off values set to 0, see `_nonneg`).
     """
     E = entry_frequencies(pm, opposite, rec, source)
     W = exposure(pm, opposite, rec, source)
+    # tolerance: E is a frequency (unit of a rate), W a probability (at most 1)
+    rate_scale = max(float(np.max(rec.lam_u)), float(np.max(rec.lam_d)), float(np.max(rec.mu_u)),
+                     float(np.max(rec.mu_d)), 1e-300)
+    E, nE = _nonneg(E, rate_scale, "entry frequency", pm)
+    W, nW = _nonneg(W, 1.0, "exposure", pm)
     if pm.n_sources > 1:
         if neighbour is not pm.neighbours[source]:
             raise PseudoMachineError("neighbour is not the stored neighbour of this source")
@@ -1021,4 +1080,4 @@ def update_hazard(pm: PseudoMachine, neighbour: PseudoMachine,
         mine[pm.remote_of_source(source)] = True
         rates = np.where(mine, rates, pm.local_to_remote)
     pm.set_local_to_remote(rates)
-    return dict(entry=E, exposure=W, rates=rates)
+    return dict(entry=E, exposure=W, rates=rates, rounded_to_zero=nE + nW)
