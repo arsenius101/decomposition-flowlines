@@ -1,7 +1,6 @@
 # PROTOTYPE (not a project module): measured remote rows, script 'diag_flow'.
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__)); sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import measured
 from pseudo import build_serial, solve_pseudo_block, update_from_block, flow_by_state
 from spec import generator_from_rates, stationary_distribution

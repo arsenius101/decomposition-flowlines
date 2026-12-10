@@ -1,9 +1,8 @@
 # PROTOTYPE (not a project module): serial sweep used to diagnose the negative rates of eq. 24/52.
 import sys, warnings, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 from pseudo import build_serial, coherence, local_to_remote_rates, block_psi, refresh_from_neighbour, PseudoMachineWarning
-from bbsolver import solve_block
+from tm_markov_engines.bbsolver import solve_block
 from generators import serial_line_from_pr
 
 def solve(pu, pd, N, mode):

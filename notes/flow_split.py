@@ -3,7 +3,6 @@
 # downstream block (machine = Mu), compared with the DES.
 import os, pickle, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 from criterion_eval import variant_A, variant_B
 from run_des_reference import CASES

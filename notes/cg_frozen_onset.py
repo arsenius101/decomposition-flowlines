@@ -5,9 +5,8 @@
 # a negative rate makes bbsolver reject the block and is reported.
 import os, pickle, sys, warnings
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
-from bbsolver import solve_block
+from tm_markov_engines.bbsolver import solve_block
 from pseudo import (BlockRecord, block_psi, build_serial, coherence, local_to_remote_rates,
                     refresh_from_neighbour, PseudoMachineWarning)
 from cg_literal_zeroed import PAPER

@@ -2,7 +2,6 @@
 # (CG rows + boundary rule + entry-frequency rates, prototype notes/three_machine_entry.py).
 import os, pickle, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 from cg_balance_check import des_block_tables
 from three_machine_entry import decompose

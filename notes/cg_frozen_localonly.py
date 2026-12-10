@@ -2,7 +2,6 @@
 # (the sum over (i,j')d / (j,i)u of CG eq. 12/13 dropped), eq. 14 (flow form) kept consistent.
 import os, pickle, sys, warnings
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 import pseudo, cg_frozen_onset as H
 from cg_literal_zeroed import PAPER

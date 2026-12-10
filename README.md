@@ -1,22 +1,70 @@
 # decomposition-flowlines
 
-This is a personal project to improve my skills with Python and LLMs (mostly Claude), taking on an academic subject matter I know fairly well.
+Analytical performance evaluation of **continuous-flow production lines and split/merge networks** with
+unreliable Markovian machines and finite buffers, side by side with a **discrete-event simulator** that reads
+the same input.
 
-The purpose is to model analytical performance evaluation of continuous-flow production lines with unreliable
-Markovian machines and finite buffers, validated against a discrete-event simulator (DES).
-Serial lines and split/merge trees are supported; lines with loops are not (yet).
+One Excel file describes the system (the pyDEScont format) and feeds two engines:
 
-One input file (the pyDEScont Excel format) feeds two engines:
+1. **Analytical model**: Colledani–Gershwin decomposition ("CG") of the line into two-machine building blocks,
+   each solved exactly by **bbsolver** (Tan & Gershwin, "TG"), extended to split/merge trees and to
+   multi-material flows (purity, grade, recovery).
+2. **DES**: `pyDEScont`, a continuous-flow discrete-event simulator, used as the validation reference.
 
-1. **DES**: `pyDEScont` (continuous-flow discrete-event simulation), the validation reference.
-2. **Analytical model**: decomposition of the line into two-machine building blocks
-   (Colledani & Gershwin, "CG"), each solved by **bbsolver** (Tan & Gershwin, ORC-381-07, "TG").
+**Who it is for:** researchers and students in manufacturing systems engineering who want a working
+decomposition to start from, a simulator to check it against, and 38 documented benchmark cases, to see where
+the analytical model is accurate and fast and where simulation is the better tool.
 
-The DES was born to handle split-merge general lines and multiple materials, assuming usage to model de-manufacturing lines with materials with different physical and economic properties (e.g. copper, aluminum, plastics,...).
+This is a personal project, started to improve my skills with Python and LLMs (mostly Claude) on an academic
+subject I know fairly well. Its spirit is practical, not academic: give researchers and students in this field
+tools they can build on (with the help of LLMs too), and a clearer sense of how far analytical models can go and
+what is better left to simulators.
 
-bbsolver is not part of this repository: it comes from
-[twomachine-markov-engines](https://github.com/arsenius101/twomachine-markov-engines), included as the git
-submodule `engines/` (pinned commit), where it is documented and validated on its own.
+Serial lines and split/merge trees are supported; lines with loops are not (yet). The DES was born to model
+de-manufacturing lines, where split and merge machines separate and combine materials with different physical
+and economic properties (e.g. copper, aluminium, plastics).
+
+[![tests](https://github.com/arsenius101/decomposition-flowlines/actions/workflows/tests.yml/badge.svg)](https://github.com/arsenius101/decomposition-flowlines/actions/workflows/tests.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arsenius101/decomposition-flowlines/blob/main/notebooks/start_here.ipynb)
+
+**Start here:** [`notebooks/start_here.ipynb`](notebooks/start_here.ipynb) evaluates one line with both engines,
+compares accuracy and run time, and shows where the decomposition gets expensive (runs in Colab, nothing to install locally).
+
+## Decomposition or simulation?
+
+From the [accuracy and cost study](docs/accuracy-and-cost-study.md) on random serial lines and split/merge
+networks with multi-state machines (3 to 8 machines for accuracy, up to 10 for cost), against the DES
+(5 replicates of 10⁶ time units):
+
+| systems | median abs e(P) | max abs e(P) | median level error (% of N) | max level error |
+|---|---|---|---|---|
+| serial lines, isolated rates differ by ≥ 5 % | 0.10 % | 0.90 % | 0.24 % | 2.45 % |
+| split/merge trees, isolated rates differ by ≥ 5 % | 0.13 % | 0.57 % | 0.47 % | 4.07 % |
+| serial lines, equal isolated rates | 0.52 % | 1.03 % | 1.89 % | 2.99 % |
+| split/merge trees, equal isolated rates | 0.24 % | 1.82 % | 1.55 % | 3.47 % |
+
+- **Accuracy**: throughput within about 1–2 % of the simulation in every case, buffer levels within about 4 %
+  of N. The hardest cases are balanced lines (equal isolated rates).
+- **Cost**: set by the size of the largest pseudo-machine, not by the number of buffers. With two-state
+  machines, lines and networks of up to 10 machines take about 2 s at most. With three or four states per
+  machine the pseudo-machines grow quickly: from about 7–8 machines (three states) or 5–6 machines (four states)
+  a case can exceed 300 s. A DES run of the validation protocol takes under a minute per line on two cores
+  for the validation cases ([`validation/README.md`](validation/README.md)), so past that size simulation is the cheaper tool.
+
+![Time, sweeps and range versus number of buffers](docs/figures/timing_trends.png)
+
+## Install
+
+```bash
+git clone https://github.com/arsenius101/decomposition-flowlines.git
+cd decomposition-flowlines
+python -m pip install -r requirements.txt        # Python >= 3.12; bbsolver comes from twomachine-markov-engines
+python -m pytest                                 # full suite, ~1-2 min (includes short DES runs)
+```
+
+bbsolver is not part of this repository: it is the package
+[twomachine-markov-engines](https://github.com/arsenius101/twomachine-markov-engines) (import name
+`tm_markov_engines`), documented and validated on its own.
 
 ## References
 
@@ -178,12 +226,12 @@ empty; if filled it must agree with the materials within 1e-5. Example: `validat
 spec.py            LineSpec: the single domain object (machines, buffers, topology)
 io_excel.py        pyDEScont workbook  <->  LineSpec (read_case, write_des_input)
 generators.py      benchmark lines (Erlang machines, CG Table 7-8; serial lines from p, r)
-engines/           git submodule twomachine-markov-engines: bbsolver (TG two-machine block, solve_block)
 pseudo.py          pseudo-machines of the decomposition (CG eqs. 2-24, 45-52) + adopted rate update
 decomposition.py   serial sweep (decompose_serial); trees (decompose_network)
 des_adapter.py     LineSpec -> pyDEScont runs (5 replicates in parallel) -> DESResult
 des/               pyDEScont, ported to NumPy >= 2 / pandas >= 3 (PORT / BUGFIX markers)
 tests/             pytest suite (warnings are errors), tests/data = input workbooks
+notebooks/         start_here.ipynb: one line through both engines, accuracy and cost
 validation/        every validation case: input workbooks, DES results, model results, report
 docs/              findings and decisions
 notes/             research scripts and stored DES runs (not project modules)
@@ -191,17 +239,10 @@ notes/             research scripts and stored DES runs (not project modules)
 
 ## Quick start
 
-```bash
-git clone --recurse-submodules https://github.com/arsenius101/decomposition-flowlines.git
-cd decomposition-flowlines
-python -m pip install -r requirements.txt        # Python >= 3.12; installs bbsolver from engines/
-python -m pytest                                 # full suite, ~1-2 min (includes short DES runs)
-```
-
 ```python
 from io_excel import read_case
 from decomposition import decompose_serial
-from bbsolver import solve_block
+from tm_markov_engines import solve_block
 from des_adapter import simulate
 
 spec, sim = read_case("validation/inputs/04_serial_cg/levantesi1.xlsx")
@@ -227,7 +268,7 @@ Reproduce the validation: see [`validation/README.md`](validation/README.md).
 
 ## Two-machine solver
 
-bbsolver (`engines/bbsolver.py`) solves every building block. Its numerics (dichotomic form with ordered
+bbsolver (`tm_markov_engines.bbsolver`, package twomachine-markov-engines) solves every building block. Its numerics (dichotomic form with ordered
 Schur + Sylvester, Van Loan integrals, exact deflation of the zero eigenvalue of flow conservation, drift
 threshold, failure policy) and their validation (DES and TG figures, a deterministic oracle, a 12 326-block
 stress benchmark that includes the blocks solved by this decomposition, an ablation) are documented in
@@ -241,6 +282,11 @@ can be recorded with `validation/capture_decomp_blocks.py`.
 - Errors: e(P) = (P_X - P_sim) / P_sim * 100; e(nbar_k) = (nbar_X,k - nbar_sim,k) / N_k * 100.
   DES protocol: 5 replicates of 1e6 time units, warm-up 1e5; one seed per replicate, drawn from the
   master seed 1010.
+
+## Citing
+
+If you use this code or the benchmark cases, please cite the papers of the methods (CG, TG, BL above) and this
+software; citation data are in [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub).
 
 ## License
 

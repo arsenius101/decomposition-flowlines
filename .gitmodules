@@ -1,3 +1,0 @@
-[submodule "engines"]
-	path = engines
-	url = https://github.com/arsenius101/twomachine-markov-engines.git

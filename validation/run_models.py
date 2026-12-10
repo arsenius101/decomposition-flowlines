@@ -15,7 +15,7 @@ import sys
 import warnings
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), "engines")]   # engines: bbsolver (used by pseudo)
+sys.path[:0] = [os.path.dirname(HERE)]
 
 import numpy as np
 

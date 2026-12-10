@@ -3,7 +3,6 @@
 # (and vice versa) is impossible when the slowed rate does not exceed the cause's rate.
 import os, pickle, sys, warnings
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 import cg_no_block_starve as base
 from fill_variant import solve as fill_solve

@@ -1,11 +1,10 @@
 # Three-machine case with the boundary-consistency rule (proto_bconsist.consistent_psi).
 import os, sys, warnings
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 import pseudo, three_machine as tm
 from proto_bconsist import consistent_psi
-from bbsolver import solve_block
+from tm_markov_engines.bbsolver import solve_block
 
 def make_solver(big):
     def solve(pu, pd, N, psi_mode="uniform", **kw):

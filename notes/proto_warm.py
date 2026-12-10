@@ -1,7 +1,6 @@
 # PROTOTYPE (not a project module): diagnosis of eq. 24/52, variant 'warm'.
 import sys, warnings, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))); sys.path.insert(0, __import__('os').path.dirname(__file__))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import pseudo, proto_sweep as sweep, proto_entry as entry
 from pseudo import coherence, local_to_remote_rates, refresh_from_neighbour, PseudoMachineWarning
 

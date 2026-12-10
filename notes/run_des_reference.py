@@ -2,7 +2,6 @@
 # stores the results (including per-state diagnostics) in notes/des_reference.pkl.
 import os, pickle, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 from des_adapter import simulate
 from spec import SimSettings

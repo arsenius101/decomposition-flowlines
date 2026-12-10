@@ -1,7 +1,6 @@
 # PROTOTYPE: measured rows vs simulation of CG Table 2.
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__)); sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 from proto_measured import run
 from generators import serial_line_from_pr
 p=[0.0125,0.005,0.02,0.01,0.01]; r=[0.2,0.05,0.2,0.1,0.08]; N=np.array([15,20,10,15])

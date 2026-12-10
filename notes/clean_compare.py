@@ -3,9 +3,8 @@
 # (state of upstream machine, state of downstream machine, buffer empty/interior/full).
 import copy, os, pickle, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
-from bbsolver import solve_block
+from tm_markov_engines.bbsolver import solve_block
 from pseudo import (BlockRecord, block_psi, build_serial, coherence, refresh_from_neighbour,
                     update_from_block)
 

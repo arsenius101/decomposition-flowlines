@@ -3,7 +3,6 @@
 # non-negative when nothing is approximated except the pseudo-machine structure itself?
 import os, pickle, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 from pseudo import build_serial, refresh_from_neighbour, local_to_remote_rates
 from run_des_reference import CASES

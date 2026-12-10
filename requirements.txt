@@ -4,5 +4,5 @@ scipy>=1.18
 pandas>=3.0
 openpyxl>=3.1.5
 pytest>=9.1
-# bbsolver: twomachine-markov-engines, pinned as the git submodule engines/
-./engines
+# bbsolver (two-machine building block): package tm_markov_engines
+twomachine-markov-engines>=2.0,<3

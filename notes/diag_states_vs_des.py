@@ -1,7 +1,6 @@
 # Per-machine condition probabilities: DES vs decomposition (measured rows, eq. 14 on flow).
 import os, pickle, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 from pseudo import build_serial, solve_pseudo_block, update_from_block
 from run_des_reference import CASES

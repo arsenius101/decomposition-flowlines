@@ -2,11 +2,10 @@
 """Boundary consistency: a remote state that does not bind at a boundary is left at once."""
 import sys, time, warnings, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import pseudo
 from pseudo import (build_serial, block_psi, coherence, local_to_remote_rates, refresh_from_neighbour,
                     update_from_block, BlockRecord, PseudoMachineWarning)
-from bbsolver import solve_block
+from tm_markov_engines.bbsolver import solve_block
 
 def consistent_psi(pu, pd, mode="uniform", big=1e4, tol=1e-9):
     psi_u, psi_d = block_psi(pu, pd, mode)

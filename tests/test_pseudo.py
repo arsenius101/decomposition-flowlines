@@ -4,7 +4,7 @@ import warnings
 import numpy as np
 import pytest
 
-from bbsolver import operation_dependent_psi, solve_block
+from tm_markov_engines.bbsolver import operation_dependent_psi, solve_block
 from generators import erlang_case, serial_line_from_pr
 from pseudo import (PseudoMachineError, PseudoMachineWarning, block_psi,
                     build_serial, coherence, flow_by_state,

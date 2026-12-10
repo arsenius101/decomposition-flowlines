@@ -1,7 +1,6 @@
 # Same clean comparison as clean_compare.py, for the variant WITH the boundary-consistency rule.
 import os, pickle, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 import clean_compare as cc
 from three_machine_rule import make_solver as rule_solver

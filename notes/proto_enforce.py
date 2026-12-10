@@ -3,7 +3,6 @@
 import sys, time, numpy as np
 from scipy.optimize import brentq, root
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 from pseudo import build_serial, solve_pseudo_block, update_from_block, flow_by_state
 
 def state_flow(rec, pm, side):

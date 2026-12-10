@@ -1,7 +1,6 @@
 # DES with joint distribution AND transition frequencies between configurations.
 import os, pickle, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 from des_adapter import simulate
 from spec import SimSettings
 from run_des_reference import CASES

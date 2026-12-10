@@ -633,7 +633,7 @@ def block_psi(pu: PseudoMachine, pd: PseudoMachine, mode: str = "uniform"):
         M_k is not slowed down because B_k is full. Kept to measure the effect
         against the DES (every approximation is measured).
     """
-    from bbsolver import operation_dependent_psi
+    from tm_markov_engines.bbsolver import operation_dependent_psi
     if mode == "uniform":
         return operation_dependent_psi(pu.mu, pu.rates(), pd.mu, pd.rates())
     if mode != "own_only":
@@ -748,7 +748,7 @@ class BlockRecord:
         Mu and G_d the moves of Md at that boundary (off-diagonal only, TG eqs.
         17 and 30), keep[k] True if joint state k can hold boundary mass.
         """
-        from bbsolver import DRIFT_TOL, _joint_generator
+        from tm_markov_engines.bbsolver import DRIFT_TOL, _joint_generator
         Iu, Id = self.mu_u.size, self.mu_d.size
         zu, zd = np.zeros_like(self.lam_u), np.zeros_like(self.lam_d)
         zpu, zpd = np.zeros_like(self.psi_u), np.zeros_like(self.psi_d)
@@ -774,7 +774,7 @@ class BlockRecord:
 def solve_pseudo_block(pu: PseudoMachine, pd: PseudoMachine, N: float,
                        psi_mode: str = "uniform", **kw) -> BlockRecord:
     """Solve block (pu, pd, N) with `bbsolver.solve_block` and keep a snapshot."""
-    from bbsolver import solve_block
+    from tm_markov_engines.bbsolver import solve_block
     psi_u, psi_d = block_psi(pu, pd, psi_mode)
     lam_u, lam_d = pu.rates(), pd.rates()
     sol = solve_block(pu.mu, lam_u, pd.mu, lam_d, N, psi_u=psi_u, psi_d=psi_d, **kw)
@@ -976,7 +976,7 @@ def _cross_psi(pm: PseudoMachine, psi: np.ndarray, m_other: float) -> None:
 def solve_consistent_block(pu: PseudoMachine, pd: PseudoMachine, N: float,
                            big: float = BIG_RATE, **kw) -> BlockRecord:
     """Solve a block with `consistent_block_psi` and keep a snapshot."""
-    from bbsolver import solve_block
+    from tm_markov_engines.bbsolver import solve_block
     psi_u, psi_d = consistent_block_psi(pu, pd, big)
     lam_u, lam_d = pu.rates(), pd.rates()
     sol = solve_block(pu.mu, lam_u, pd.mu, lam_d, N, psi_u=psi_u, psi_d=psi_d, **kw)

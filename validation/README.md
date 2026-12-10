@@ -20,7 +20,7 @@ Full generated tables: [`results/RESULTS.md`](results/RESULTS.md) (one CSV per s
   Levantesi-Matta-Tolio method as reported in CG Tables 2-3; "sim (paper)" = the simulation reported in CG.
 - e(P) = (P_X - P_DES) / P_DES * 100; e(nbar) = max_k |nbar_X,k - nbar_DES,k| / N_k * 100.
 - Analytical model: `decomposition.decompose_serial` and `decompose_network`, with the blocks
-  solved by `bbsolver.solve_block` (submodule `engines/`). The input of every model run is read back from
+  solved by `bbsolver.solve_block` (package `tm_markov_engines`, twomachine-markov-engines). The input of every model run is read back from
   the workbook, not from code.
 
 ## Reproduce
@@ -120,7 +120,7 @@ and the numerical verification of bbsolver are in the
 | `test_network.py` | 32 | | split/merge: serial regression (bit-identical), sources and units, flow coefficients, accuracy vs DES (suites 8-9), dominant-cause inference measured |
 | `test_materials.py` | 47 | | static multi-material: BL Sec. 4.5.2 and Table 4.17, mass balance per material and machine, rules of merge / splitter / separator, KPIs independent of the dynamics, input errors, Excel round trip and Separation block layout, KPIs vs DES (suite 10) |
 
-bbsolver has its own tests in the submodule (`engines/tests`).
+bbsolver has its own tests in the twomachine-markov-engines repository (`tests/`).
 
 The xfail is **strict** (an unexpected pass fails the suite): it keeps as evidence that the
 literal CG eq. 24 gives a negative rate at the first update, and that the code never clips it.

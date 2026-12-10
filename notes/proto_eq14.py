@@ -2,7 +2,6 @@
 """Variant of eq. 14: right-hand side from the isolated chain of the opposite pseudo-machine."""
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__)); sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import pseudo
 from spec import generator_from_rates, stationary_distribution
 orig = pseudo.coherence

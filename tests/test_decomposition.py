@@ -10,7 +10,7 @@ import json
 import numpy as np
 import pytest
 
-from bbsolver import solve_block
+from tm_markov_engines.bbsolver import solve_block
 from conftest import DATA
 from decomposition import DecompositionWarning, decompose_serial
 from generators import serial_line_from_pr

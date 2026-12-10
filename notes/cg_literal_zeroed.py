@@ -3,7 +3,6 @@
 # eq. 24/52 is set to zero and COUNTED. Question: does this reproduce the digits published by CG?
 import os, pickle, sys, warnings
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import numpy as np
 from pseudo import build_serial, coherence, local_to_remote_rates, refresh_from_neighbour
 import clean_compare as cc

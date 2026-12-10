@@ -1,7 +1,6 @@
 # PROTOTYPE (not a project module): measured remote rows, script 'measured'.
 import sys, numpy as np, time
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 from pseudo import build_serial, solve_pseudo_block, update_from_block
 from generators import serial_line_from_pr
 

@@ -2,7 +2,6 @@
 """Variant: local->remote rate = measured entry frequency / pi_local (eq. 23 left-hand side)."""
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))); sys.path.insert(0, __import__('os').path.dirname(__file__))
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'engines'))   # bbsolver
 import proto_sweep as sweep
 from pseudo import coherence
 
