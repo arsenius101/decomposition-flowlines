@@ -291,5 +291,5 @@ software; citation data are in [`CITATION.cff`](CITATION.cff) ("Cite this reposi
 ## License
 
 BSD 3-Clause for the whole repository, see [`LICENSE`](LICENSE). The pyDEScont port in `des/`
-keeps its original notice (Copyright (c) 2020, Matteo Bolognesi, BSD 3-Clause) in
+keeps its original notice in
 `des/LICENSE-pyDEScont.txt`.
