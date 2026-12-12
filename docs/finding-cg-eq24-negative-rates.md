@@ -35,8 +35,9 @@ Result: in all 8 cases 1-3 remote states have a negative numerator in eq. 24/52.
 Always partial starvation (blocking) caused by the "up" state of the adjacent machine:
 the inflow from the complete state, when the cause is repaired, exceeds every exit of
 CG eqs. 17-22 / 46-51. Example, Levantesi 1, Mu1 "M2 slowed by M1 up": pi = 0.0486,
-CG exits 0.00077/time, inflow 0.00159/time. Physical cause: partial starvation also
-ends when the machine gets blocked downstream (and vice versa).
+CG exits 0.00077/time, inflow 0.00159/time. Likely cause (consistent with the diagnostics of Sections 3-5,
+not proved): partial starvation also ends when the machine gets blocked downstream (and vice versa).
+How the original implementation of CG treated this case is not known to us.
 Instrumentation cross-checked against two independent recordings of the DES (2e-5).
 
 ## 2. CG literal with negative rates set to zero (`cg_literal_zeroed.py`, diagnostic only)
@@ -47,8 +48,9 @@ As an absolute rule (`cg_no_block_starve.py`): CG equations applied literally gi
 negative rates, but on the 8 serial cases and the three-machine line P is 0.2-12 % above the DES
 (2 % or more in 8 of 9) and the largest nbar/N error of a case is 6-42 %.
 Allowed only when physically possible (`cg_onset_factor.py`): negatives come back.
-=> The CG balance (eq. 24/52) is consistent only with the absolute prohibition, which is
-physically too strong for partial starvation/blocking.
+=> In our tests the CG balance (eq. 24/52) is consistent only with the absolute prohibition, which we
+consider physically too strong for partial starvation/blocking (a judgement based on the DES comparison
+above, not a proof).
 
 ## 4. Other hypotheses on the original solver
 - local->remote frozen only (`cg_frozen_onset.py`): negatives in 6/8 cases.

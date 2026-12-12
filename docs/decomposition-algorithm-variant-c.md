@@ -141,9 +141,11 @@ lambda        = (0.00105 - 0.00170) / 0.46854 = -0.00139      negative
 
 The same happens when eqs. 12-14 and 24 are evaluated with the **exact** probabilities of the DES: in
 all 8 serial cases of CG, 1 to 3 remote states get a negative numerator
-([`finding-cg-eq24-negative-rates.md`](finding-cg-eq24-negative-rates.md)). The cause is not
-numerical: a partial starvation also ends when M2 becomes blocked downstream, and this exit is not
-among those of eqs. 17-22.
+([`finding-cg-eq24-negative-rates.md`](finding-cg-eq24-negative-rates.md)). It does not look numerical,
+since the negative numerators appear with the exact DES probabilities. A plausible explanation, consistent
+with our diagnostics but not proved: a partial starvation also ends when M2 becomes blocked downstream, and
+this exit is not among those of eqs. 17-22. We do not know how the original implementation of CG treated
+this case.
 
 #### What variant C does - **inference**
 

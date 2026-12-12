@@ -85,8 +85,10 @@ bbsolver is not part of this repository: it is the package
 | static split-merge decomposition (trees) | done, `decompose_network` (with the dominant-cause rule) | `tests/test_network.py`, `validation/` suites 8-9 |
 | static multi-material (purity, grade, recovery) | done, `spec.MaterialSpec`, `material_kpis` | `tests/test_materials.py`, `validation/` suite 10 |
 
-Main finding: CG eq. 24/52 produces negative transition rates even with the exact
-probabilities measured by the DES. The adopted update (called variant C in the documents, after the
+Main finding (in our implementation of CG): eq. 24/52 produces negative transition rates even with the exact
+probabilities measured by the DES. We do not know how the original implementation of CG handled this case;
+the original code is not available to us, and zeroing the negative rates does not reproduce the published
+digits (see the finding document). The adopted update (called variant C in the documents, after the
 prototypes A, B, C compared there) replaces it with a measured hazard (entry frequency / exposure in the
 neighbouring block). Details:
 [`docs/finding-cg-eq24-negative-rates.md`](docs/finding-cg-eq24-negative-rates.md).
